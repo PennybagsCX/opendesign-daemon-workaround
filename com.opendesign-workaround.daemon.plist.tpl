@@ -1,7 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-<!-- Template: install.sh replaces __HOME__, __APP__ and __PORT__ with this
-     machine's values and writes the result to ~/Library/LaunchAgents/. -->
+<!-- Template: install.sh replaces __LAUNCHER__ with the absolute path of the
+     installed launcher (…/opendesign-workaround/launch.sh) and writes the result
+     to ~/Library/LaunchAgents/. The launcher — not this plist — owns the daemon's
+     environment (OD_DATA_DIR, OD_RESOURCE_ROOT, version resolution); see the
+     comments in opendesign-launch.sh for why. -->
 <plist version="1.0">
 <dict>
     <key>Label</key>
@@ -9,8 +12,7 @@
     <key>ProgramArguments</key>
     <array>
         <string>/bin/bash</string>
-        <string>-c</string>
-        <string>exec "__APP__/Contents/Frameworks/Open Design Helper.app/Contents/MacOS/Open Design Helper" "__APP__/Contents/Resources/app/prebundled/daemon/daemon-cli.mjs" --no-open --host 127.0.0.1 --port __PORT__</string>
+        <string>__LAUNCHER__</string>
     </array>
     <key>EnvironmentVariables</key>
     <dict>
@@ -18,6 +20,8 @@
         <string>1</string>
         <key>PATH</key>
         <string>/usr/bin:/bin:/usr/sbin:/sbin</string>
+        <key>OD_DAEMON_PORT</key>
+        <string>__PORT__</string>
     </dict>
     <key>RunAtLoad</key>
     <true/>
